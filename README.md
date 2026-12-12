@@ -84,6 +84,14 @@ If you are using TinyMPC, we encourage you to
       year={2026},
 }
 ```
+```
+@inproceedings{tinysdp,
+      title={{TinySDP}: Real Time Semidefinite Optimization for Certifiable and Agile Edge Robotics},
+      author={Ishaan Mahajan and Jon Arrizabalaga and Andrea Grillo and Fausto Vega and James Anderson and Zachary Manchester and Brian Plancher},
+      booktitle={Robotics: Science and Systems (RSS)},
+      year={2026},
+}
+```
 
 
 ## Bug reports and support
