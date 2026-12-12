@@ -96,7 +96,7 @@ Numerical benchmarks against other solvers on MCUs are available [here](https://
 
 ## TinyMPC on the Crazyflie
 
-TinyMPC-integrated firmware on the Crazyflie nano-quadrotor is available [here](https://github.com/RoboticExplorationLab/tinympc-crazyflie-firmware).
+See [TinyMPC on Crazyflie](https://github.com/TinyMPC/tinympc-crazyflie) for the maintained controller, firmware build instructions and hardware configuration. The [original ICRA 2024 firmware](https://github.com/RoboticExplorationLab/tinympc-crazyflie-firmware) is available from the [Robotic Exploration Lab (REx Lab)](https://roboticexplorationlab.org/).
 
 ## TinyMPC-AL
 
