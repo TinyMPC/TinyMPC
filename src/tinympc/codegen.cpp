@@ -8,6 +8,7 @@
 //#include <error.h>
 #include "error.hpp"
 
+#include <cmath>
 #include <iostream>
 #include <Eigen/Dense>
 
@@ -144,6 +145,18 @@ int codegen_data_header(const char* output_dir, int verbose) {
     return 0;
 }
 
+// printf formats non-finite values as inf and nan, which are not C++ literals.
+static void emit_value(FILE *f, tinytype value)
+{
+    if (std::isinf(value)) {
+        fprintf(f, "%sstd::numeric_limits<tinytype>::infinity()", std::signbit(value) ? "-" : "");
+    } else if (std::isnan(value)) {
+        fprintf(f, "std::numeric_limits<tinytype>::quiet_NaN()");
+    } else {
+        fprintf(f, "(tinytype)%.17g", (double)value);
+    }
+}
+
 // Helpers that emit "<name> = <value>;" assignments. Assigning fields by name
 // (instead of positional aggregate initialization) keeps the generated code
 // correct when fields are added to or reordered in the structs in types.hpp.
@@ -155,7 +168,7 @@ static void emit_matrix(FILE *f, const char* name, const MatrixXd& mat)
     }
     fprintf(f, "\t%s = (tinyMatrix(%ld, %ld) << ", name, (long)mat.rows(), (long)mat.cols());
     for (Index i = 0; i < mat.size(); i++) {
-        fprintf(f, "(tinytype)%.17g", mat.reshaped<RowMajor>()[i]);
+        emit_value(f, mat.reshaped<RowMajor>()[i]);
         if (i < mat.size() - 1)
             fprintf(f, ",");
     }
@@ -175,7 +188,7 @@ static void emit_vector(FILE *f, const char* name, const VectorXd& vec)
     }
     fprintf(f, "\t%s = (tinyVector(%ld) << ", name, (long)vec.size());
     for (Index i = 0; i < vec.size(); i++) {
-        fprintf(f, "(tinytype)%.17g", vec[i]);
+        emit_value(f, vec[i]);
         if (i < vec.size() - 1)
             fprintf(f, ",");
     }
@@ -209,7 +222,9 @@ static void emit_int(FILE *f, const char* name, int val)
 
 static void emit_scalar(FILE *f, const char* name, tinytype val)
 {
-    fprintf(f, "\t%s = (tinytype)%.17g;\n", name, (double)val);
+    fprintf(f, "\t%s = ", name);
+    emit_value(f, val);
+    fprintf(f, ";\n");
 }
 
 // Create src/tiny_data.cpp file
@@ -238,6 +253,7 @@ int codegen_data_source(TinySolver* solver, const char* output_dir, int verbose)
     fprintf(f, " */\n\n");
 
     // Open extern C
+    fprintf(f, "#include <limits>\n");
     fprintf(f, "#include \"tinympc/tiny_data.hpp\"\n\n");
     fprintf(f, "#ifdef __cplusplus\n");
     fprintf(f, "extern \"C\" {\n");
@@ -448,7 +464,7 @@ int codegen_example(const char* output_dir, int verbose) {
     fprintf(example_cpp_f, "\tif (exitflag == 0) printf(\"Hooray! Solved with no error!\\n\");\n");
     fprintf(example_cpp_f, "\telse printf(\"Oops! Something went wrong!\\n\");\n");
 
-    fprintf(example_cpp_f, "\treturn 0;\n");
+    fprintf(example_cpp_f, "\treturn exitflag;\n");
     fprintf(example_cpp_f, "}\n\n");
 
     fprintf(example_cpp_f, "#ifdef __cplusplus\n");

@@ -45,3 +45,11 @@ add_subdirectory(src/tinympc)
 
 # Add example executables
 add_subdirectory(examples)
+
+# The code generation test executes a host binary during the build.
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND NOT CMAKE_CROSSCOMPILING)
+    include(CTest)
+    if(BUILD_TESTING)
+        add_subdirectory(tests)
+    endif()
+endif()
