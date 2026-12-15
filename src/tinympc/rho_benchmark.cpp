@@ -193,7 +193,9 @@ tinytype predict_rho(
         new_rho = std::min(std::max(new_rho, adapter->rho_min), adapter->rho_max);
     }
     
-    return new_rho;
+    // Without clipping, a zero primal residual can suggest rho = 0.
+    // Keep the last valid penalty so dual rescaling never divides by zero.
+    return std::isfinite(new_rho) && new_rho > 0 ? new_rho : current_rho;
 }
 
 void update_matrices_with_derivatives(TinyCache* cache, TinyWorkspace* work, tinytype new_rho) {

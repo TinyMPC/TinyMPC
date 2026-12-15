@@ -1,6 +1,7 @@
 #include "tiny_api.hpp"
 #include "tiny_api_constants.hpp"
 
+#include <cmath>
 #include <iostream>
 
 #ifdef __cplusplus
@@ -137,6 +138,10 @@ int tiny_setup(TinySolver** solverp,
     if (status) {
         return status;
     }
+
+    // User-supplied sensitivities can bypass lazy initialization. Keep the
+    // relative clipping band anchored across successive solves in that case.
+    cache->rho_base = rho;
 
     // Initialize sensitivity matrices for adaptive rho
     if (solver->settings->adaptive_rho) {
@@ -397,6 +402,7 @@ static void tiny_count_rho_terms(TinySolver* solver, int* mx, int* mu) {
 }
 
 int tiny_set_cache_rho(TinySolver* solver, tinytype rho) {
+    if (!solver || !std::isfinite(rho) || rho <= 0) return 1;
     TinyWorkspace *w = solver->work;
     TinyCache *c = solver->cache;
     int mx, mu;
@@ -563,7 +569,8 @@ void tiny_initialize_sensitivity_matrices(TinySolver *solver) {
     tinyMatrix Q = work->Q.asDiagonal();
     tinyMatrix R = work->R.asDiagonal();
     tinytype rho = cache->rho;
-    tinytype h = 1e-3 * (rho > 1 ? rho : 1);
+    // Sample strictly positive penalties even when rho is below 1e-3.
+    const tinytype h = 1e-3 * rho;
     int mx, mu;
     tiny_count_rho_terms(solver, &mx, &mu);
 

@@ -1,3 +1,4 @@
+#include <cmath>
 #include <iostream>
 
 #include "admm.hpp"
@@ -352,6 +353,11 @@ int solve(TinySolver *solver)
     solver->solution->iter = 0;
     solver->work->status = 11; // TINY_UNSOLVED
     solver->work->iter = 0;
+
+    if (solver->settings->adaptive_rho &&
+        (!std::isfinite(solver->cache->rho) || solver->cache->rho <= 0)) {
+        return 1;
+    }
 
     // Setup for adaptive rho
     RhoAdapter adapter;
