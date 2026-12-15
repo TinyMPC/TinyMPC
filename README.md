@@ -84,6 +84,14 @@ If you are using TinyMPC, we encourage you to
       year={2026},
 }
 ```
+```
+@inproceedings{tinysdp,
+      title={{TinySDP}: Real Time Semidefinite Optimization for Certifiable and Agile Edge Robotics},
+      author={Ishaan Mahajan and Jon Arrizabalaga and Andrea Grillo and Fausto Vega and James Anderson and Zachary Manchester and Brian Plancher},
+      booktitle={Robotics: Science and Systems (RSS)},
+      year={2026},
+}
+```
 
 
 ## Bug reports and support
@@ -96,7 +104,7 @@ Numerical benchmarks against other solvers on MCUs are available [here](https://
 
 ## TinyMPC on the Crazyflie
 
-TinyMPC-integrated firmware on the Crazyflie nano-quadrotor is available [here](https://github.com/RoboticExplorationLab/tinympc-crazyflie-firmware).
+See [TinyMPC on Crazyflie](https://github.com/TinyMPC/tinympc-crazyflie) for the maintained controller, firmware build instructions and hardware configuration. The [original ICRA 2024 firmware](https://github.com/RoboticExplorationLab/tinympc-crazyflie-firmware) is available from the [Robotic Exploration Lab (REx Lab)](https://roboticexplorationlab.org/).
 
 ## TinyMPC-AL
 
