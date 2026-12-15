@@ -47,10 +47,22 @@ cmake --build .
 ./examples/quadrotor_hovering
 ```
 
-* Run the `codegen_cartpole` example then follow the same building steps inside that directory
+* Generate, build and run the cartpole solver
+
+Stay in the `build` directory. The following target runs `codegen_cartpole` and links its output against TinyMPC.
 
 ```bash
-./examples/codegen_cartpole
+cmake --build . --target generated_cartpole
+./examples/generated_cartpole
+```
+
+The generator writes the problem data and example program to `tinympc_generated_code_cartpole_example/`. That directory contains only the generated files. Use the parent build for the CMake configuration, solver library and headers.
+
+* Generate, build and run the random problem
+
+```bash
+cmake --build . --target generated_random
+./examples/generated_random
 ```
 
 ## Citing TinyMPC
