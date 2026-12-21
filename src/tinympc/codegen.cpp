@@ -394,6 +394,9 @@ int codegen_data_source(TinySolver* solver, const char* output_dir, int verbose)
     emit_zero_matrix(f, "work.Xref", work->Xref);
     emit_zero_matrix(f, "work.Uref", work->Uref);
     emit_zero_vector(f, "work.Qu", work->Qu);
+    emit_zero_matrix(f, "work.base_q", work->base_q);
+    emit_zero_matrix(f, "work.base_r", work->base_r);
+    emit_zero_vector(f, "work.base_p_term", work->base_p_term);
 
     // Solve status
     emit_scalar(f, "work.primal_residual_state", 0);

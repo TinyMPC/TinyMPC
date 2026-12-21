@@ -125,6 +125,9 @@ int tiny_setup(TinySolver** solverp,
     work->Uref = tinyMatrix::Zero(nu, N-1);
 
     work->Qu = tinyVector::Zero(nu);
+    work->base_q = tinyMatrix::Zero(nx, N);
+    work->base_r = tinyMatrix::Zero(nu, N-1);
+    work->base_p_term = tinyVector::Zero(nx);
 
     work->primal_residual_state = 0;
     work->primal_residual_input = 0;
