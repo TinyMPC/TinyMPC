@@ -203,7 +203,10 @@ typedef struct {
     tinyMatrix Uref;    // nu x N-1
 
     // Temporaries
-    tinyVector Qu;      // nu x 1
+    tinyVector Qu;          // nu x 1
+    tinyMatrix base_q;      // nx x N (hoisted -Xref .* Q)
+    tinyMatrix base_r;      // nu x N-1 (hoisted -Uref .* R)
+    tinyVector base_p_term; // nx x 1 (hoisted -Pinf^T * Xref.col(N-1))
 
 
 
