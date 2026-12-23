@@ -1,0 +1,40 @@
+--- a/src/tinympc/admm.cpp
++++ b/src/tinympc/admm.cpp
+@@ -37,26 +37,21 @@
+  * @return projection onto cone if s is outside cone. Return s if s is inside cone.
+ */
+ tinyVector project_soc(tinyVector s, float mu) {
+-    tinytype u0 = s(Eigen::placeholders::last) * mu;
+-    tinyVector u1 = s.head(s.rows()-1);
+-    float a = u1.norm();
+-    tinyVector cone_origin(s.rows());
+-    cone_origin.setZero();
++    // Euclidean projection onto {(v, t): ||v|| <= mu * t}
++    tinytype t = s(Eigen::placeholders::last);
++    tinyVector v = s.head(s.rows()-1);
++    tinytype a = v.norm();
+ 
+-    if (a <= -u0) { // below cone
+-        return cone_origin;
+-    }
+-    else if (a <= u0) { // in cone
++    if (a <= mu * t) { // in cone
+         return s;
+     }
+-    else if (a >= abs(u0)) { // outside cone
+-        Matrix<tinytype, 3, 1> u2(u1.size() + 1);
+-        u2 << u1, a/mu;
+-        return 0.5 * (1 + u0/a) * u2;
+-    }
+-    else {
+-        return cone_origin;
++    if (mu * a <= -t) { // in polar cone
++        return tinyVector::Zero(s.rows());
+     }
++    tinytype t_proj = (mu * a + t) / (1 + mu * mu);
++    tinyVector out(s.rows());
++    out << (mu * t_proj / a) * v, t_proj;
++    return out;
+ }
+ 
+ /**
